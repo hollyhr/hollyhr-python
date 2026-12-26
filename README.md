@@ -1,22 +1,23 @@
 # HollyHR Python SDK
 
 Official Python SDK for the HollyHR REST API v1, generated from the versioned
-OpenAPI contract (`docs/api/openapi.v1.yaml`) using pinned
+OpenAPI contract (`openapi/openapi.v1.yaml`) using pinned
 [OpenAPI Generator](https://openapi-generator.tech/) `v7.28.0` with a thin
 idiomatic wrapper for auth, pagination, typed errors, idempotency keys,
 write-safe ETags, and webhook signature verification.
 
 - [Developer documentation](https://developers.hollyhr.com/python-sdk)
 - [API reference](https://developers.hollyhr.com/reference)
+- [Source and issues](https://github.com/hollyhr/hollyhr-python)
 - [OpenAPI contract](https://developers.hollyhr.com/openapi.v1.yaml)
 
 ## Why OpenAPI Generator
 
 HollyHR uses one open-source, Apache-2.0 generator (`openapitools/openapi-generator-cli`
 pinned to `v7.28.0`) for both the Python and Go SDKs so both languages stay
-aligned with `docs/api/openapi.v1.yaml` in CI with zero paid generator lock-in
+aligned with the same contract in CI with zero paid generator lock-in
 and clean, standard runtimes (Pydantic v2 + `urllib3` in Python; standard-library
-`net/http` in Go). All 81 REST v1 operations and models live under
+`net/http` in Go). All REST v1 operations and models live under
 `hollyhr._generated`; the hand-written layer is kept intentionally thin
 (`client.py`, `errors.py`, `idempotency.py`, `webhooks.py`).
 
@@ -171,18 +172,23 @@ Runnable example:
 export HOLLYHR_WEBHOOK_SECRET="whsec_..."
 export HOLLYHR_WEBHOOK_PAYLOAD_PATH="./payload.json"
 export HOLLYHR_WEBHOOK_SIGNATURE="v1=..."
-export HOLLYHR_WEBHOOK_TIMESTAMP="1781766000"
+export HOLLYHR_WEBHOOK_TIMESTAMP="1781766000" # the delivery's, under 5 minutes old
 python3 examples/verify_webhook_signature.py
 ```
 
-## Regenerating and testing
+## Testing
 
-From the monorepo root:
+From a clone of [the source repository](https://github.com/hollyhr/hollyhr-python),
+in a virtual environment:
 
 ```bash
-pnpm sdk:generate:python
-pnpm sdk:test:python
+python -m pip install -e ".[dev]"
+ruff check src/hollyhr examples tests
+pytest
 ```
+
+HollyHR generates `hollyhr._generated` from the OpenAPI contract for each
+release, so don't edit it by hand.
 
 ## Stability
 

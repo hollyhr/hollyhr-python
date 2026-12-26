@@ -1,7 +1,6 @@
 """Generated HollyHR OpenAPI contract metadata for the Python SDK.
 
-Regenerate with `pnpm sdk:generate:python` or `pnpm sdk:generate:all`.
-Do not edit by hand.
+Do not edit by hand: HollyHR regenerates it from the contract for each release.
 """
 
 from __future__ import annotations

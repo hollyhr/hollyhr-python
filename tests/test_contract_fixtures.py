@@ -22,8 +22,13 @@ import yaml
 from hollyhr import HollyHrClient, create_idempotency_key, models
 
 SDK_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = SDK_ROOT.parents[1]
-OPENAPI_PATH = REPO_ROOT / "docs" / "api" / "openapi.v1.yaml"
+# The public repository keeps the contract in its own openapi/ folder.
+_PUBLIC_OPENAPI_PATH = SDK_ROOT / "openapi" / "openapi.v1.yaml"
+OPENAPI_PATH = (
+    _PUBLIC_OPENAPI_PATH
+    if _PUBLIC_OPENAPI_PATH.exists()
+    else SDK_ROOT.parents[1] / "docs" / "api" / "openapi.v1.yaml"
+)
 
 PERSON_ID = "per_7k3m9q2vx6rt"
 PERSON_ID_2 = "per_8m4n0r3wy7sv"
